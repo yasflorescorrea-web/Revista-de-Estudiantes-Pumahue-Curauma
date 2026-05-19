@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revista de Estudiantes Pumahue de Curauma</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige: #e8dcc8;
+    --cafe: #a07850;
+    --tierra: #c4a882;
+    --verde-agua: #2d5a4e;
+    --verde-claro: #4a7c6f;
+    --naranja: #d4700a;
+    --dorado: #c9941a;
+    --blanco: #faf8f4;
+    --oscuro: #1a1a18;
+    --gris: #6b6b60;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'Inter',sans-serif; background:var(--blanco); color:var(--oscuro); }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    background:rgba(45,90,78,0.97); backdrop-filter:blur(8px);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0.9rem 3rem;
+  }
+  .nav-logo { font-family:'Playfair Display',serif; color:var(--beige); font-size:1.1rem; font-weight:700; letter-spacing:0.04em; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { color:var(--tierra); text-decoration:none; font-size:0.85rem; font-weight:500; letter-spacing:0.05em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--dorado); }
+
+  /* HERO */
+  #hero {
+    min-height:100vh;
+    background: linear-gradient(135deg, var(--verde-agua) 0%, #1e3d35 50%, #162e27 100%);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden; padding-top:4rem;
+  }
+  .hero-bg-text {
+    position:absolute; font-family:'Playfair Display',serif;
+    font-size:22vw; font-weight:900; color:rgba(255,255,255,0.03);
+    top:50%; left:50%; transform:translate(-50%,-50%);
+    white-space:nowrap; pointer-events:none; user-select:none;
+  }
+  .hero-deco {
+    position:absolute; border-radius:50%;
+    background:rgba(201,148,26,0.08); animation:pulse 4s ease-in-out infinite;
+  }
+  .hero-deco-1 { width:500px; height:500px; top:-100px; right:-100px; }
+  .hero-deco-2 { width:300px; height:300px; bottom:-80px; left:-80px; animation-delay:2s; }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:0.5;} 50%{transform:scale(1.08);opacity:1;} }
+  .hero-content { text-align:center; position:relative; z-index:2; max-width:800px; padding:2rem; }
+  .hero-tag {
+    display:inline-block; background:var(--naranja); color:#fff;
+    font-size:0.75rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+    padding:0.35rem 1rem; border-radius:2px; margin-bottom:1.5rem;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-title {
+    font-family:'Playfair Display',serif; font-size:clamp(2.5rem,6vw,4.5rem);
+    font-weight:900; color:var(--beige); line-height:1.1; margin-bottom:0.5rem;
+    animation: fadeDown 0.8s 0.15s ease both;
+  }
+  .hero-title span { color:var(--dorado); }
+  .hero-sub {
+    font-size:clamp(1rem,2vw,1.25rem); color:var(--tierra); font-style:italic;
+    font-family:'Playfair Display',serif; margin-bottom:1rem;
+    animation: fadeDown 0.8s 0.25s ease both;
+  }
+  .hero-divider {
+    width:60px; height:3px; background:var(--dorado); margin:1.5rem auto;
+    animation: fadeDown 0.8s 0.35s ease both;
+  }
+  .hero-desc {
+    font-size:1rem; color:rgba(232,220,200,0.8); max-width:520px; margin:0 auto 2.5rem;
+    line-height:1.7; animation: fadeDown 0.8s 0.45s ease both;
+  }
+  .hero-btn {
+    display:inline-block; background:var(--naranja); color:#fff;
+    padding:0.9rem 2.5rem; border-radius:3px; font-weight:600; font-size:0.95rem;
+    text-decoration:none; letter-spacing:0.04em; transition:all 0.25s;
+    animation: fadeDown 0.8s 0.55s ease both;
+  }
+  .hero-btn:hover { background:var(--dorado); transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,148,26,0.3); }
+  .hero-scroll {
+    position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+    color:rgba(232,220,200,0.4); font-size:0.75rem; letter-spacing:0.1em;
+    text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after { content:'↓'; font-size:1.1rem; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px);} to{opacity:1;transform:translateY(0);} }
+
+  /* SECCIONES COMUNES */
+  section { padding:5rem 2rem; }
+  .container { max-width:1100px; margin:0 auto; }
+  .section-tag { font-size:0.75rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--naranja); margin-bottom:0.75rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; color:var(--verde-agua); line-height:1.2; margin-bottom:1rem; }
+  .section-line { width:50px; height:3px; background:var(--cafe); margin-bottom:2rem; }
+  .section-desc { font-size:1rem; color:var(--gris); line-height:1.8; max-width:620px; }
+
+  /* QUIÉNES SOMOS */
+  #quienes { background:var(--blanco); }
+  .quienes-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; margin-top:3rem; }
+  .quienes-visual {
+    background:linear-gradient(135deg,var(--verde-agua),var(--verde-claro));
+    border-radius:8px; padding:3rem; display:flex; flex-direction:column; gap:1.5rem;
+    position:relative; overflow:hidden;
+  }
+  .quienes-visual::before {
+    content:''; position:absolute; top:-40px; right:-40px;
+    width:180px; height:180px; border-radius:50%;
+    background:rgba(201,148,26,0.15);
+  }
+  .quienes-stat { text-align:center; }
+  .quienes-stat .num { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:var(--dorado); }
+  .quienes-stat .label { font-size:0.85rem; color:var(--beige); letter-spacing:0.05em; text-transform:uppercase; }
+  .quienes-stat-row { display:flex; justify-content:space-around; }
+
+  /* CONTENIDOS */
+  #contenidos { background:var(--beige); }
+  .cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:3rem; }
+  .card {
+    background:var(--blanco); border-radius:6px; padding:2rem;
+    border-left:4px solid var(--verde-agua); transition:all 0.25s;
+    position:relative; overflow:hidden;
+  }
+  .card::after {
+    content:''; position:absolute; bottom:0; right:0;
+    width:80px; height:80px; border-radius:50% 0 0 0;
+    background:rgba(45,90,78,0.04);
+  }
+  .card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(45,90,78,0.12); border-left-color:var(--naranja); }
+  .card-icon { font-size:2rem; margin-bottom:1rem; }
+  .card-title { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--verde-agua); margin-bottom:0.5rem; }
+  .card-desc { font-size:0.9rem; color:var(--gris); line-height:1.6; }
+
+  /* ÚLTIMA EDICIÓN */
+  #edicion { background:var(--verde-agua); }
+  #edicion .section-title { color:var(--beige); }
+  #edicion .section-tag { color:var(--dorado); }
+  #edicion .section-line { background:var(--dorado); }
+  #edicion .section-desc { color:rgba(232,220,200,0.8); }
+  .edicion-grid { display:grid; grid-template-columns:auto 1fr; gap:3rem; align-items:center; margin-top:3rem; }
+  .revista-cover {
+    width:220px; aspect-ratio:3/4;
+    background:linear-gradient(160deg,var(--beige),var(--tierra));
+    border-radius:4px; box-shadow:8px 8px 30px rgba(0,0,0,0.3);
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:1.5rem; position:relative; overflow:hidden;
+  }
+  .cover-top { font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--verde-agua); font-weight:700; }
+  .cover-num { font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--cafe); }
+  .cover-titulo { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:var(--verde-agua); line-height:1.2; }
+  .cover-bar { height:4px; background:var(--naranja); border-radius:2px; }
+  .cover-bottom { font-size:0.7rem; color:var(--cafe); font-style:italic; }
+  .cover-deco {
+    position:absolute; top:-20px; right:-20px;
+    width:100px; height:100px; border-radius:50%;
+    background:rgba(45,90,78,0.12);
+  }
+  .edicion-info { color:var(--beige); }
+  .edicion-info h3 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; margin-bottom:1rem; }
+  .edicion-info p { color:rgba(232,220,200,0.8); line-height:1.8; margin-bottom:1.5rem; }
+  .edicion-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .etag { background:rgba(255,255,255,0.1); color:var(--beige); padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; border:1px solid rgba(255,255,255,0.15); }
+
+  /* EQUIPO */
+  #equipo { background:var(--blanco); }
+  .equipo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1.5rem; margin-top:3rem; }
+  .miembro {
+    text-align:center; padding:1.5rem 1rem;
+    border:1px solid rgba(160,120,80,0.2); border-radius:6px;
+    transition:all 0.25s;
+  }
+  .miembro:hover { border-color:var(--verde-agua); background:rgba(45,90,78,0.04); transform:translateY(-2px); }
+  .miembro-avatar {
+    width:60px; height:60px; border-radius:50%; margin:0 auto 1rem;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; font-weight:700; font-family:'Playfair Display',serif;
+    color:#fff;
+  }
+  .av-1 { background:var(--verde-agua); }
+  .av-2 { background:var(--cafe); }
+  .av-3 { background:var(--naranja); }
+  .av-4 { background:var(--verde-claro); }
+  .av-5 { background:var(--dorado); }
+  .miembro-nombre { font-weight:600; font-size:0.95rem; color:var(--oscuro); margin-bottom:0.25rem; }
+  .miembro-rol { font-size:0.8rem; color:var(--gris); font-style:italic; }
+
+  /* PARTICIPAR */
+  #participar {
+    background:linear-gradient(135deg,#f5ede0,var(--beige));
+    text-align:center;
+  }
+  #participar .section-title { color:var(--verde-agua); }
+  #participar .section-line { margin:0 auto 2rem; }
+  #participar .section-desc { margin:0 auto 2.5rem; text-align:center; }
+  .participar-pasos { display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; margin-bottom:3rem; }
+  .paso {
+    background:var(--blanco); border-radius:6px; padding:1.5rem;
+    text-align:center; width:200px; border-top:4px solid var(--verde-agua);
+  }
+  .paso-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--naranja); margin-bottom:0.5rem; }
+  .paso-txt { font-size:0.9rem; color:var(--gris); line-height:1.5; }
+  .cta-btn {
+    display:inline-block; background:var(--verde-agua); color:var(--beige);
+    padding:1rem 3rem; border-radius:3px; font-weight:600; font-size:1rem;
+    text-decoration:none; letter-spacing:0.04em; transition:all 0.25s;
+    border:2px solid var(--verde-agua);
+  }
+  .cta-btn:hover { background:transparent; color:var(--verde-agua); }
+  .cta-secondary {
+    display:inline-block; margin-left:1rem; color:var(--cafe);
+    padding:1rem 2rem; border-radius:3px; font-weight:600; font-size:1rem;
+    text-decoration:none; border:2px solid var(--cafe); transition:all 0.25s;
+  }
+  .cta-secondary:hover { background:var(--cafe); color:#fff; }
+
+  /* FOOTER */
+  footer {
+    background:var(--oscuro); color:var(--tierra); padding:3rem 2rem 1.5rem;
+  }
+  .footer-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:2rem; }
+  .footer-brand { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--beige); margin-bottom:0.75rem; }
+  .footer-desc { font-size:0.85rem; line-height:1.7; color:rgba(196,168,130,0.7); }
+  .footer-col h4 { font-size:0.8rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--beige); margin-bottom:1rem; }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:0.5rem; }
+  .footer-col ul li a { color:rgba(196,168,130,0.7); text-decoration:none; font-size:0.85rem; transition:color 0.2s; }
+  .footer-col ul li a:hover { color:var(--dorado); }
+  .footer-bottom { max-width:1100px; margin:0 auto; border-top:1px solid rgba(255,255,255,0.07); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+  .footer-bottom p { font-size:0.8rem; color:rgba(196,168,130,0.4); }
+  .footer-badge { font-size:0.75rem; background:rgba(255,255,255,0.05); padding:0.3rem 0.8rem; border-radius:20px; color:rgba(196,168,130,0.5); }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    nav { padding:0.9rem 1.5rem; }
+    .nav-links { display:none; }
+    .quienes-grid, .edicion-grid, .footer-grid { grid-template-columns:1fr; }
+    .revista-cover { width:160px; }
+    .participar-pasos { flex-direction:column; align-items:center; }
+    .cta-secondary { margin-left:0; margin-top:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Revista Pumahue</div>
+  <ul class="nav-links">
+    <li><a href="#quienes">Nosotros</a></li>
+    <li><a href="#contenidos">Contenidos</a></li>
+    <li><a href="#edicion">Última Edición</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#participar">Participar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">REVIST</div>
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Colegio Pumahue · Curauma</div>
+    <h1 class="hero-title">Revista de <span>Estudiantes</span><br>Pumahue de Curauma</h1>
+    <p class="hero-sub">Escrita por nosotros, para el mundo</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Una publicación estudiantil de enseñanza media que da voz a la creatividad, el pensamiento crítico y la cultura literaria de nuestra comunidad escolar.</p>
+    <a href="#contenidos" class="hero-btn">Explorar la Revista →</a>
+  </div>
+  <div class="hero-scroll">Descubrir</div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section id="quienes">
+  <div class="container">
+    <div class="quienes-grid">
+      <div>
+        <p class="section-tag">Nuestra Historia</p>
+        <h2 class="section-title">¿Quiénes somos?</h2>
+        <div class="section-line"></div>
+        <p class="section-desc">Somos estudiantes de enseñanza media del Colegio Pumahue de Curauma, Placilla, Región de Valparaíso. Creemos que cada alumno tiene algo importante que decir, y esta revista es el espacio para decirlo.</p>
+        <br>
+        <p class="section-desc">Aquí escribimos, investigamos, entrevistamos, ilustramos y pensamos. No somos solo estudiantes: somos periodistas, escritores, ensayistas y editores en formación.</p>
+      </div>
+      <div class="quienes-visual">
+        <div class="quienes-stat-row">
+          <div class="quienes-stat">
+            <div class="num">100%</div>
+            <div class="label">Estudiantes</div>
+          </div>
+          <div class="quienes-stat">
+            <div class="num">6</div>
+            <div class="label">Secciones</div>
+          </div>
+        </div>
+        <div class="quienes-stat-row">
+          <div class="quienes-stat">
+            <div class="num">IVª</div>
+            <div class="label">Región de Valparaíso</div>
+          </div>
+          <div class="quienes-stat">
+            <div class="num">∞</div>
+            <div class="label">Creatividad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENIDOS -->
+<section id="contenidos">
+  <div class="container">
+    <p class="section-tag">Lo que publicamos</p>
+    <h2 class="section-title">Nuestros Contenidos</h2>
+    <div class="section-line"></div>
+    <p class="section-desc">Seis géneros que celebran la escritura, el pensamiento y la cultura. Cada sección tiene su propia voz.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">✍️</div>
+        <div class="card-title">Creaciones Literarias</div>
+        <div class="card-desc">Cuentos, poemas, microrrelatos y más. El espacio donde la imaginación de nuestros estudiantes no tiene límites.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <div class="card-title">Reseñas de Libros</div>
+        <div class="card-desc">Análisis y opiniones sobre obras literarias. Compartimos lecturas que nos marcaron y recomendamos nuevos mundos.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎙️</div>
+        <div class="card-title">Entrevistas</div>
+        <div class="card-desc">Conversamos con profesores, escritores, profesionales y figuras de nuestra comunidad escolar y regional.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Infografías</div>
+        <div class="card-desc">Información visual y atractiva sobre temas de actualidad, ciencia, cultura y realidad chilena.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🖊️</div>
+        <div class="card-title">Ensayos</div>
+        <div class="card-desc">Reflexiones argumentadas sobre literatura, sociedad, filosofía y temas que nos preocupan como generación.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <div class="card-title">Columnas de Opinión</div>
+        <div class="card-desc">Nuestra voz frente al mundo. Cada columna es una perspectiva estudiantil honesta sobre lo que nos rodea.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÚLTIMA EDICIÓN -->
+<section id="edicion">
+  <div class="container">
+    <p class="section-tag">Número Actual</p>
+    <h2 class="section-title">Última Edición</h2>
+    <div class="section-line"></div>
+    <div class="edicion-grid">
+      <div class="revista-cover">
+        <div class="cover-deco"></div>
+        <div>
+          <div class="cover-top">Pumahue · Curauma</div>
+          <div class="cover-num">Nº 1 · 2025</div>
+        </div>
+        <div class="cover-titulo">Voces desde el Sur</div>
+        <div class="cover-bar"></div>
+        <div class="cover-bottom">Revista de Estudiantes</div>
+      </div>
+      <div class="edicion-info">
+        <h3>«Voces desde el Sur»</h3>
+        <p>Nuestra primera edición reúne lo mejor de la producción literaria y periodística estudiantil de enseñanza media. Cuentos inspirados en la geografía de Valparaíso, ensayos sobre identidad juvenil, entrevistas a docentes y una infografía sobre la historia de nuestra región.</p>
+        <p>Un número inaugural que marca el comienzo de una tradición en Pumahue Curauma.</p>
+        <div class="edicion-tags">
+          <span class="etag">Creación Literaria</span>
+          <span class="etag">Ensayos</span>
+          <span class="etag">Entrevistas</span>
+          <span class="etag">Infografía</span>
+          <span class="etag">Opinión</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="container">
+    <p class="section-tag">Las personas detrás</p>
+    <h2 class="section-title">El Equipo Editorial</h2>
+    <div class="section-line"></div>
+    <p class="section-desc">Estudiantes de enseñanza media que hacen posible cada número. Editores, redactores, diseñadores y correctores.</p>
+    <div class="equipo-grid">
+      <div class="miembro">
+        <div class="miembro-avatar av-1">D</div>
+        <div class="miembro-nombre">Directora Editorial</div>
+        <div class="miembro-rol">4º Medio</div>
+      </div>
+      <div class="miembro">
+        <div class="miembro-avatar av-2">R</div>
+        <div class="miembro-nombre">Editor Literatura</div>
+        <div class="miembro-rol">3º Medio</div>
+      </div>
+      <div class="miembro">
+        <div class="miembro-avatar av-3">C</div>
+        <div class="miembro-nombre">Editora Ensayos</div>
+        <div class="miembro-rol">4º Medio</div>
+      </div>
+      <div class="miembro">
+        <div class="miembro-avatar av-4">M</div>
+        <div class="miembro-nombre">Diseño & Infografías</div>
+        <div class="miembro-rol">3º Medio</div>
+      </div>
+      <div class="miembro">
+        <div class="miembro-avatar av-5">S</div>
+        <div class="miembro-nombre">Periodismo & Entrevistas</div>
+        <div class="miembro-rol">2º Medio</div>
+      </div>
+      <div class="miembro" style="border-style:dashed; cursor:pointer;" onclick="document.getElementById('participar').scrollIntoView({behavior:'smooth'})">
+        <div class="miembro-avatar" style="background:var(--beige);color:var(--cafe);font-size:2rem;">+</div>
+        <div class="miembro-nombre" style="color:var(--cafe)">¡Únete tú!</div>
+        <div class="miembro-rol">Tu curso aquí</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTICIPAR -->
+<section id="participar">
+  <div class="container">
+    <p class="section-tag">Convocatoria Abierta</p>
+    <h2 class="section-title">¿Quieres participar?</h2>
+    <div class="section-line"></div>
+    <p class="section-desc">La revista está abierta a todos los estudiantes de enseñanza media de Pumahue Curauma. No importa si es tu primera vez escribiendo — lo que importa es que tienes algo que decir.</p>
+    <div class="participar-pasos">
+      <div class="paso">
+        <div class="paso-num">01</div>
+        <div class="paso-txt">Elige una sección que te interese y escribe o diseña</div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">02</div>
+        <div class="paso-txt">Envía tu trabajo al equipo editorial de la revista</div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">03</div>
+        <div class="paso-txt">Revisamos juntos y publicamos en la siguiente edición</div>
+      </div>
+    </div>
+    <a href="mailto:revista@pumahue.cl" class="cta-btn">Enviar mi trabajo</a>
+    <a href="#contenidos" class="cta-secondary">Ver secciones</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Revista de Estudiantes<br>Pumahue de Curauma</div>
+      <p class="footer-desc">Una publicación estudiantil de enseñanza media del Colegio Pumahue de Curauma. Voces jóvenes desde Placilla, Región de Valparaíso.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Secciones</h4>
+      <ul>
+        <li><a href="#contenidos">Creaciones Literarias</a></li>
+        <li><a href="#contenidos">Reseñas de Libros</a></li>
+        <li><a href="#contenidos">Entrevistas</a></li>
+        <li><a href="#contenidos">Infografías</a></li>
+        <li><a href="#contenidos">Ensayos</a></li>
+        <li><a href="#contenidos">Columnas de Opinión</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Revista</h4>
+      <ul>
+        <li><a href="#quienes">¿Quiénes somos?</a></li>
+        <li><a href="#edicion">Última Edición</a></li>
+        <li><a href="#equipo">El Equipo</a></li>
+        <li><a href="#participar">Participar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Revista de Estudiantes Pumahue de Curauma · Placilla, Región de Valparaíso, Chile</p>
+    <span class="footer-badge">Hecha por estudiantes, para el mundo</span>
+  </div>
+</footer>
+
+</body>
+</html>
